@@ -1,6 +1,5 @@
 
-import 'package:flutter/material.dart';
-import 'dart:ui' show FontVariation;
+import 'package:material_ui/material_ui.dart';
 
 class AppTypography {
   AppTypography._();

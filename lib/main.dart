@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
-import 'package:alertphone/pages/home_page.dart';
+import 'package:material_ui/material_ui.dart';
+import 'features/home/home_page.dart';
 import 'core/theme/light_theme.dart';
 import 'core/theme/dark_theme.dart';
 
@@ -17,11 +17,11 @@ class MyApp extends StatefulWidget {
 class _MyAppState extends State<MyApp> {
   ThemeMode _themeMode = ThemeMode.system;
 
-  void toggleTheme() {
+  void toggleTheme(Brightness currentBrightness) {
     setState(() {
-      _themeMode = _themeMode == ThemeMode.light
-          ? ThemeMode.dark
-          : ThemeMode.light;
+      _themeMode = currentBrightness == Brightness.dark
+          ? ThemeMode.light
+          : ThemeMode.dark;
     });
   }
 
@@ -35,8 +35,12 @@ class _MyAppState extends State<MyApp> {
       darkTheme: DarkTheme.theme,
       themeMode: _themeMode,
 
-      home: HomePage(
-        onToggleTheme: toggleTheme,
+      home: Builder(
+        builder: (context) {
+          return HomePage(
+            onToggleTheme: () => toggleTheme(Theme.of(context).brightness),
+          );
+        },
       ),
     );
   }
