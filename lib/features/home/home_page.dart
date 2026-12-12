@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../article/article_page.dart';
@@ -8,8 +9,13 @@ import 'widgets/news_list_item.dart';
 
 class HomePage extends StatelessWidget {
   final VoidCallback onToggleTheme;
+  final VoidCallback onOpenApiDemo;
 
-  const HomePage({super.key, required this.onToggleTheme});
+  const HomePage({
+    super.key,
+    required this.onToggleTheme,
+    required this.onOpenApiDemo,
+  });
 
   String _formatDate(BuildContext context) {
     return MaterialLocalizations.of(context)
@@ -56,6 +62,12 @@ class HomePage extends StatelessWidget {
           ],
         ),
         actions: [
+          if (kDebugMode)
+            IconButton(
+              onPressed: onOpenApiDemo,
+              tooltip: 'API demo',
+              icon: const Icon(Icons.cloud_outlined),
+            ),
           IconButton(
             onPressed: onToggleTheme,
             tooltip: isDark ? 'Switch to light mode' : 'Switch to dark mode',

@@ -46,9 +46,9 @@ class NewsListItem extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      article.category,
+                      article.categories.join(', '),
                       style: textTheme.labelSmall?.copyWith(
-                        color: colors.onSurfaceVariant,
+                        color: colors.onSurface,
                         letterSpacing: 1.2,
                       ),
                     ),
@@ -56,9 +56,16 @@ class NewsListItem extends StatelessWidget {
                     Text(article.title, style: textTheme.titleMedium),
                     const SizedBox(height: 8),
                     Text(
-                      article.readingTime,
-                      style: textTheme.bodySmall?.copyWith(
+                      article.priority.toString(),
+                      style: textTheme.labelSmall?.copyWith(
                         color: colors.onSurfaceVariant,
+                      ),
+                    ),
+                    Text(
+                      '(${article.reasoning})',
+                      style: textTheme.labelSmall?.copyWith(
+                        color: colors.onSurfaceVariant,
+                        fontStyle: FontStyle.italic,
                       ),
                     ),
                   ],

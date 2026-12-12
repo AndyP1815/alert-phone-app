@@ -42,7 +42,7 @@ class FeaturedNewsCard extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      article.category,
+                      article.categories.join(', '),
                       style: textTheme.labelSmall?.copyWith(
                         color: colors.onSurface,
                         letterSpacing: 1.2,
@@ -51,12 +51,6 @@ class FeaturedNewsCard extends StatelessWidget {
                     const SizedBox(height: 12),
                     Text(article.title, style: textTheme.headlineMedium),
                     const SizedBox(height: 14),
-                    Text(
-                      article.description,
-                      style: textTheme.bodyLarge?.copyWith(
-                        color: colors.onSurfaceVariant,
-                      ),
-                    ),
                     const SizedBox(height: 22),
                     const Divider(),
                     const SizedBox(height: 16),
@@ -72,9 +66,16 @@ class FeaturedNewsCard extends StatelessWidget {
                           ),
                         ),
                         Text(
-                          article.readingTime,
+                          article.priority.toString(),
                           style: textTheme.labelSmall?.copyWith(
                             color: colors.onSurfaceVariant,
+                          ),
+                        ),
+                        Text(
+                          '(${article.reasoning})',
+                          style: textTheme.labelSmall?.copyWith(
+                            color: colors.onSurfaceVariant,
+                            fontStyle: FontStyle.italic,
                           ),
                         ),
                       ],

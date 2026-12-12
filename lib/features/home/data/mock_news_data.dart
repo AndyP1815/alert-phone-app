@@ -5,21 +5,13 @@ class MockNewsData {
 
   static final NewsArticle featuredArticle = NewsArticle(
     id: 'global-journalism',
-    category: 'WORLD NEWS',
+    categories: ['WORLD NEWS'],
     title: 'A New Chapter in Global Journalism',
-    subtitle:
-        'Newsrooms are rethinking how they reach readers, and the change is '
-        'happening one thoughtful story at a time.',
-    description:
-        'Thoughtful reporting and perspectives that matter in today\'s '
-        'changing world.',
     imageAsset: 'assets/images/news/featured_global_journalism.png',
     author: 'By Editorial Team',
     publishedAt: DateTime(2026, 12, 11),
-    readingTime: '5 MIN READ',
-    imageCaption:
-        'Placeholder artwork for ANN. Replace with commissioned editorial '
-        'photography before publication.',
+    priority: 8,
+    reasoning: "it is has a bigger problem",
     content: [
       'For much of the past decade, the conversation about journalism focused '
           'on speed. Who could publish first, who could summarize fastest, and '
@@ -52,21 +44,13 @@ class MockNewsData {
   static final List<NewsArticle> latestStories = [
     NewsArticle(
       id: 'personal-web',
-      category: 'TECHNOLOGY',
+      categories: ['TECHNOLOGY'],
       title: 'The Quiet Return of the Personal Web',
-      subtitle:
-          'A new generation of writers is choosing small, independent sites '
-          'over the pressure of the feed.',
-      description:
-          'Independent blogs and tiny online communities are finding a '
-          'devoted audience again.',
       imageAsset: 'assets/images/news/latest_personal_web.png',
       author: 'By Mara Ellison',
       publishedAt: DateTime(2026, 12, 10),
-      readingTime: '4 MIN READ',
-      imageCaption:
-          'Placeholder artwork for ANN. Replace with commissioned editorial '
-          'photography before publication.',
+      priority: 8,
+      reasoning: "it is has a big problem",
       content: [
         'The personal website was once the center of online life: a corner of '
             'the internet shaped by one person, updated on their own schedule. '
@@ -90,21 +74,13 @@ class MockNewsData {
     ),
     NewsArticle(
       id: 'quiet-masterpieces',
-      category: 'CULTURE',
+      categories: ['CULTURE'],
       title: 'A Season of Small, Quiet Masterpieces',
-      subtitle:
-          'In galleries and small theaters, modest works are earning the '
-          'loudest praise.',
-      description:
-          'This season belongs to intimate work that rewards patience rather '
-          'than spectacle.',
       imageAsset: 'assets/images/news/latest_quiet_masterpieces.png',
       author: 'By Jonah Reed',
       publishedAt: DateTime(2026, 12, 9),
-      readingTime: '3 MIN READ',
-      imageCaption:
-          'Placeholder artwork for ANN. Replace with commissioned editorial '
-          'photography before publication.',
+      priority: 5,
+      reasoning: "it is a affaire",
       content: [
         'The season opened without the usual fanfare. There were no enormous '
             'installations or headline-grabbing premieres, only a handful of '
@@ -129,20 +105,13 @@ class MockNewsData {
     ),
     NewsArticle(
       id: 'deep-ocean',
-      category: 'SCIENCE',
+      categories: ['SCIENCE'],
       title: 'What the Deep Ocean Still Keeps Hidden',
-      subtitle:
-          'New tools are illuminating the planet\'s least explored '
-          'ecosystem, and revealing how much remains unknown.',
-      description:
-          'Researchers are mapping a world that begins where sunlight ends.',
       imageAsset: 'assets/images/news/latest_deep_ocean.png',
       author: 'By Lena Ortiz',
       publishedAt: DateTime(2026, 12, 8),
-      readingTime: '6 MIN READ',
-      imageCaption:
-          'Placeholder artwork for ANN. Replace with commissioned editorial '
-          'photography before publication.',
+      priority: 5,
+      reasoning: "it is has a small problem",
       content: [
         'Below the reach of sunlight, the ocean becomes another planet. '
             'Pressure rises, temperatures fall, and familiar rules of life '

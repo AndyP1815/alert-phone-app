@@ -28,9 +28,7 @@ void main() {
 
     expect(find.text('ANN'), findsOneWidget);
     expect(find.text("Today's Headlines"), findsOneWidget);
-    expect(find.text(featured.category), findsOneWidget);
     expect(find.text(featured.title), findsOneWidget);
-    expect(find.text(featured.description), findsOneWidget);
     expect(find.text(featured.author), findsOneWidget);
     expect(find.image(AssetImage(featured.imageAsset)), findsOneWidget);
 
@@ -40,7 +38,6 @@ void main() {
         300,
       );
 
-      expect(find.text(article.category), findsOneWidget);
       expect(find.text(article.title), findsOneWidget);
       expect(find.image(AssetImage(article.imageAsset)), findsOneWidget);
     }
@@ -145,7 +142,6 @@ void main() {
     final page = tester.widget<ArticlePage>(find.byType(ArticlePage));
     expect(page.article.id, featured.id);
     expect(find.text(featured.title), findsOneWidget);
-    expect(find.text(featured.subtitle), findsOneWidget);
     expect(find.text(featured.author), findsOneWidget);
     expect(find.image(AssetImage(featured.imageAsset)), findsOneWidget);
 

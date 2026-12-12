@@ -13,8 +13,6 @@ class ArticlePage extends StatefulWidget {
 }
 
 class _ArticlePageState extends State<ArticlePage> {
-  bool _isBookmarked = false;
-
   String _formatDate(BuildContext context) {
     return MaterialLocalizations.of(context)
         .formatMediumDate(widget.article.publishedAt)
@@ -30,18 +28,25 @@ class _ArticlePageState extends State<ArticlePage> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('ANN'),
-        actions: [
-          IconButton(
-            tooltip: _isBookmarked ? 'Remove bookmark' : 'Bookmark article',
-            onPressed: () {
-              setState(() {
-                _isBookmarked = !_isBookmarked;
-              });
-            },
-            icon: Icon(_isBookmarked ? Icons.bookmark : Icons.bookmark_border),
-          ),
-        ],
+        title: Row(
+          children: [
+            Image.asset(
+              'assets/icons/app_icon_foreground.png',
+              height: 32,
+              width: 32,
+              errorBuilder: (context, error, stackTrace) {
+                return Icon(
+                  Icons.newspaper_outlined,
+                  size: 32,
+                  color: colors.onSurface,
+                );
+              },
+            ),
+            const SizedBox(width: 10),
+            const Text('ANN'),
+          ],
+        ),
+        actions: [],
       ),
       body: SafeArea(
         child: Center(
@@ -51,10 +56,10 @@ class _ArticlePageState extends State<ArticlePage> {
               padding: const EdgeInsets.fromLTRB(24, 12, 24, 48),
               children: [
                 Text(
-                  article.category,
+                  article.categories.join(', '),
                   style: textTheme.labelSmall?.copyWith(
-                    color: colors.onSurfaceVariant,
-                    letterSpacing: 1.4,
+                    color: colors.onSurface,
+                    letterSpacing: 1.2,
                   ),
                 ),
                 const SizedBox(height: 12),
@@ -67,14 +72,6 @@ class _ArticlePageState extends State<ArticlePage> {
                   ),
                 ),
                 const SizedBox(height: 14),
-                Text(
-                  article.subtitle,
-                  style: textTheme.bodyLarge?.copyWith(
-                    color: colors.onSurfaceVariant,
-                    fontSize: 18,
-                    height: 1.5,
-                  ),
-                ),
                 const SizedBox(height: 22),
                 Wrap(
                   spacing: 8,
@@ -107,9 +104,16 @@ class _ArticlePageState extends State<ArticlePage> {
                       ),
                     ),
                     Text(
-                      article.readingTime,
+                      'Priority: ${article.priority}',
                       style: textTheme.labelSmall?.copyWith(
                         color: colors.onSurfaceVariant,
+                      ),
+                    ),
+                    Text(
+                      '(${article.reasoning})',
+                      style: textTheme.labelSmall?.copyWith(
+                        color: colors.onSurfaceVariant,
+                        fontStyle: FontStyle.italic,
                       ),
                     ),
                   ],
@@ -125,16 +129,6 @@ class _ArticlePageState extends State<ArticlePage> {
                     ),
                   ),
                 ),
-                if (article.imageCaption != null) ...[
-                  const SizedBox(height: 10),
-                  Text(
-                    article.imageCaption!,
-                    style: textTheme.bodySmall?.copyWith(
-                      color: colors.onSurfaceVariant,
-                      height: 1.5,
-                    ),
-                  ),
-                ],
                 const SizedBox(height: 32),
                 for (final paragraph in article.content)
                   Padding(
@@ -146,7 +140,7 @@ class _ArticlePageState extends State<ArticlePage> {
                 const SizedBox(height: 20),
                 Center(
                   child: Text(
-                    'ANN · THE DAILY EDITION',
+                    'ANN',
                     style: textTheme.labelSmall?.copyWith(
                       color: colors.onSurfaceVariant,
                       letterSpacing: 1.2,

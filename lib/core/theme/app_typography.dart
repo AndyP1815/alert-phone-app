@@ -1,4 +1,3 @@
-
 import 'package:material_ui/material_ui.dart';
 
 class AppTypography {
@@ -11,7 +10,6 @@ class AppTypography {
   static const String bodyFont = 'PlusJakartaSans';
 
   static const TextTheme textTheme = TextTheme(
-
     // Main article headlines
     headlineLarge: TextStyle(
       fontFamily: headlineFont,
@@ -19,10 +17,7 @@ class AppTypography {
       fontWeight: FontWeight.w600,
       height: 1.2,
       letterSpacing: -0.2,
-      fontVariations: [
-        FontVariation('wght', 600),
-        FontVariation('opsz', 32),
-      ],
+      fontVariations: [FontVariation('wght', 600), FontVariation('opsz', 32)],
     ),
 
     headlineMedium: TextStyle(
@@ -31,10 +26,7 @@ class AppTypography {
       fontWeight: FontWeight.w600,
       height: 1.21,
       letterSpacing: -0.2,
-      fontVariations: [
-        FontVariation('wght', 600),
-        FontVariation('opsz', 28),
-      ],
+      fontVariations: [FontVariation('wght', 600), FontVariation('opsz', 28)],
     ),
 
     // Feed card headlines
@@ -43,10 +35,7 @@ class AppTypography {
       fontSize: 22,
       fontWeight: FontWeight.w600,
       height: 1.25,
-      fontVariations: [
-        FontVariation('wght', 600),
-        FontVariation('opsz', 22),
-      ],
+      fontVariations: [FontVariation('wght', 600), FontVariation('opsz', 22)],
     ),
 
     titleMedium: TextStyle(
@@ -54,10 +43,7 @@ class AppTypography {
       fontSize: 20,
       fontWeight: FontWeight.w500,
       height: 1.3,
-      fontVariations: [
-        FontVariation('wght', 500),
-        FontVariation('opsz', 20),
-      ],
+      fontVariations: [FontVariation('wght', 500), FontVariation('opsz', 20)],
     ),
 
     // Article body
@@ -66,9 +52,7 @@ class AppTypography {
       fontSize: 17,
       fontWeight: FontWeight.w400,
       height: 1.58,
-      fontVariations: [
-        FontVariation('wght', 400),
-      ],
+      fontVariations: [FontVariation('wght', 400)],
     ),
 
     bodyMedium: TextStyle(
@@ -76,9 +60,7 @@ class AppTypography {
       fontSize: 15,
       fontWeight: FontWeight.w400,
       height: 1.5,
-      fontVariations: [
-        FontVariation('wght', 400),
-      ],
+      fontVariations: [FontVariation('wght', 400)],
     ),
 
     // Metadata and timestamps
@@ -87,9 +69,7 @@ class AppTypography {
       fontSize: 12,
       fontWeight: FontWeight.w400,
       height: 1.4,
-      fontVariations: [
-        FontVariation('wght', 400),
-      ],
+      fontVariations: [FontVariation('wght', 400)],
     ),
 
     // Categories and labels
@@ -99,10 +79,7 @@ class AppTypography {
       fontWeight: FontWeight.w600,
       letterSpacing: 0.8,
       height: 1.45,
-      fontVariations: [
-        FontVariation('wght', 600),
-      ],
+      fontVariations: [FontVariation('wght', 600)],
     ),
   );
 }
-
